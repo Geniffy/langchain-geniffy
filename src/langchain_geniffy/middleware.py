@@ -21,6 +21,9 @@ DEFAULT_INSTRUCTIONS = (
     "What follows is this user's memory: what this app knows from before, each line with its date. "
     "Use it when it helps and don't recite it. If it doesn't cover something, say so instead of guessing."
 )
+# Without this a model tells the user it can't remember anything, in the very turn that is being saved.
+SAVED_AS_IT_GOES = (" This conversation is saved to that memory as it goes, so what the user tells you here will be "
+                    "there next time. Never tell them you can't remember things.")
 # A briefing with nothing in it yet still says so: a model reads an empty memory as permission to invent.
 NOTHING_YET = "Nothing is remembered about this user yet."
 PER_CALL = 500          # the most messages Geniffy takes in one call
@@ -109,7 +112,7 @@ class GeniffyMemory(AgentMiddleware):
     state_schema = SavedState
 
     def __init__(self, *, space: Space = ..., project: Named = None, session: Named = None, briefing: bool = True,
-                 budget_chars: int = 6000, remember: bool = True, instructions: str = DEFAULT_INSTRUCTIONS,
+                 budget_chars: int = 6000, remember: bool = True, instructions: Optional[str] = None,
                  client: Any = None, async_client: Any = None,
                  on_error: Optional[Callable[[Exception], None]] = None):
         super().__init__()
@@ -117,7 +120,8 @@ class GeniffyMemory(AgentMiddleware):
         self.space, self.project, self.session = space, project, session
         self.briefing, self.budget_chars = briefing, budget_chars
         self.remember = remember
-        self.instructions = instructions
+        self.instructions = (DEFAULT_INSTRUCTIONS + (SAVED_AS_IT_GOES if remember else "")
+                             if instructions is None else instructions)
         self._client, self._async_client = client, async_client
         self._on_error = on_error or (lambda e: logger.warning("Geniffy: %s", e))
         self._recent = _Recent()

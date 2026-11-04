@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-geniffy"
-version = "0.2.0"
+version = "0.2.1"
 description = "Geniffy for LangChain: a memory of each of your users, for any LangChain agent. Middleware, tools and a retriever."
 readme = "README.md"
 requires-python = ">=3.10"

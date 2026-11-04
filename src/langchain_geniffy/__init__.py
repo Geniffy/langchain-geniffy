@@ -16,4 +16,4 @@ from .retriever import GeniffyRetriever
 from .tools import geniffy_tools
 
 __all__ = ["GeniffyMemory", "GeniffyRetriever", "Space", "geniffy_tools"]
-__version__ = "0.2.0"
+__version__ = "0.2.1"
